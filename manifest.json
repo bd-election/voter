@@ -1,0 +1,43 @@
+{
+  "name": "৩নং বাভনডাঙ্গা ইউনিয়ন",
+  "short_name": "Voter list",
+  "description": "কুড়িগ্রাম,নাগেশ্বরী- ৩ নং বামনডাঙ্গা ইউনিয়নের জন্য নির্বাচনী ভোটার সিরিয়াল খোঁজা",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff",
+  "theme_color": "#023823",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "bn",
+  "categories": ["social", "election"],
+  "icons": [
+    {
+      "src": "Logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "Logo.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Voter list App View"
+    },
+    {
+      "src": "Logo.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Voter list Website View"
+    }
+  ]
+}

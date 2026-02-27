@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভোটার সিরিয়াল অনুসন্ধান</title>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#023823">
+<link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <div id="side-menu" class="side-nav">
+        
+        <div class="menu-header">
+            <img src="https://amardaripalla.com/media/Daripalla_logo.png" alt="Logo" width="60">
+            <h3>ভোটার পোর্টাল</h3>
+        </div>
+         
+       
+        <a href="javascript:void(0)" onclick="goToHome()"><i class="fas fa-home"></i> হোম</a>
+        <a href="javascript:void(0)" onclick="showSearchPage('name')"><i class="fas fa-user-edit"></i> নাম অনুসন্ধান</a>
+        <a href="javascript:void(0)" onclick="showSearchPage('dob')"><i class="fas fa-calendar-day"></i> জন্ম তারিখ অনুসন্ধান</a>
+        <a href="javascript:void(0)" onclick="showSearchPage('serial')"><i class="fas fa-list-ol"></i> সিরিয়াল অনুসন্ধান</a>
+        
+<a href="javascript:void(0)" onclick="startScanner()">
+    <i class="fas fa-id-card"></i> এনআইডি স্ক্যান করুন
+</a>
+
+        
+        
+        <div class="developer-info-section" style="margin-top: auto; padding: 20px; border-top: 1px solid #444;">
+    <a href="javascript:void(0)" onclick="showDeveloperModal()" style="font-size: 16px; color: white; margin-left: -20px;">
+        <i class="fas fa-code"></i> ডেভলপার তথ্য
+    </a>
+</div>
+
+<div id="dev-modal" class="modal hidden">
+    <div class="modal-content" style="padding: 20px 10px;">
+        <span class="close-btn" onclick="closeDevModal()">&times;</span>
+        <img src="https://i.ibb.co.com/bjKv6wn0/1768909370880.png" alt="Developer" class="dev-img">
+        <h3 style="font-weight: normal;">মোঃ মাসুদ রানা
+</h3>
+    <p style="font-size: 14px; color: #e0e0e0; line-height: 1.5; margin: 10px 15px; text-align: justify; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; font-weight: normal;">
+    আমি দীর্ঘদিনের প্রচেষ্টায় <span class="highlight">২৫-কুড়িগ্রাম-০১</span> আসনের জন্য <span class="highlight">বাংলাদেশ জামায়াতে ইসলামীর</span> একজন <span class="highlight">সমর্থক</span>  হিসেবে এই ভোটার লিস্ট সার্চ ওয়েবসাইটটি সম্পূর্ণ <span class="highlight">বিনা পারিশ্রমিকে</span> ও নিজ উদ্যোগে তৈরি করেছি। এই সেবাটি ব্যবহার করতে গিয়ে কেউ কোনো সমস্যায় পড়লে নিচে দেওয়া
+    <span class="highlight">ফেসবুক, হোয়াটসঅ্যাপ বা ই-মেইলের</span> 
+    মাধ্যমে আমার সাথে যোগাযোগ করার অনুরোধ রইল। ধন্যবাদ
+</p>
+
+        
+        <div class="social-links">
+            <a href="https://www.facebook.com/nageswarimasud"><i style="color: #1877F2;" class="fab fa-facebook"></i> <span style="color: #1877F2;">Facebook</span></a>
+            <a href="https://wa.me/+8801972151775"><i style="color: #25D366;" class="fab fa-whatsapp"></i> <span style="color: #25D366;">WhatsApp</span></a>
+            <a href="mailto: masudrana.xos.7.6@gmail.com"><i style="color: white;" class="fas fa-envelope"></i> <span style="color: white;">E-mail</span></a>
+        </div>
+    </div>
+</div>
+<div style="color: yellow;" class="menu-item-switch">
+    <span><i class="fas fa-moon"></i> ডার্ক থিম</span>
+    <label class="switch">
+        <input type="checkbox" id="dark-mode-toggle" onclick="toggleDarkMode()">
+        <span class="slider round"></span>
+    </label>
+</div>
+
+<a href="javascript:void(0)" onclick="shareApp()">
+    <i class="fas fa-share-alt"></i> অ্যাপ শেয়ার করুন
+</a>
+<a href="javascript:void(0)" onclick="showInstructions()">
+    <i class="fas fa-book-open"></i> ব্যবহারের নিয়ম
+</a>
+<a href="javascript:void(0)" onclick="exitApp()">
+    <i class="fas fa-sign-out-alt"></i> অ্যাপ থেকে বের হন
+</a>
+<div style="color: #81c784; font-size: 12px; text-align: center; margin-top: 20px;">
+    Version: 2.0.0
+</div>
+
+    </div>
+
+    <div id="menu-overlay" class="overlay hidden" onclick="closeNav()"></div>
+
+    <header>
+        <span class="menu-icon" onclick="openNav()">&#9776;</span>
+        <span class="logo"></span>
+<a href="javascript:void(0)" onclick="goToHome()" style="text-decoration: none; color: inherit; cursor: pointer;">
+    <p>৩নং বামনডাঙ্গা ইউনিয়ন</p>
+</a>
+
+    </header>
+
+    <div class="container">
+        
+        <div id="home-section">
+            <div class="hero-section">
+                <img src="https://i.ibb.co.com/yBW3s9Lc/facebook-1769049379524-7419930888736441109.jpg" alt="Hero">
+
+            </div>
+
+            <div class="search-grid">
+                <div class="square-btn" onclick="showSearchPage('dob')">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>জন্ম তারিখ দিয়ে খুঁজুন</span>
+                </div>
+                <div class="square-btn" onclick="showSearchPage('name')">
+                    <i class="fas fa-user-edit"></i>
+                    <span>নাম দিয়ে খুঁজুন</span>
+                </div>
+                <div class="square-btn" onclick="startScanner()">
+                    <i class="fas fa-id-card"></i>
+                    <span>NID স্ক্যান করুন</span>
+                </div>
+                
+                <div class="square-btn" onclick="showSearchPage('serial')">
+                    <i class="fas fa-list-ol"></i>
+                    <span>সিরিয়াল দিয়ে খুঁজুন</span>
+                </div>
+            </div>
+        </div>
+
+<div id="search-section" class="hidden">
+    <div class="search-card">
+        <h2 id="search-title">অনুসন্ধান</h2>
+
+        <div class="field-group">
+            <label class="Elaka"> এলাকা নির্বাচন করুন</label>
+            <div class="input-wrapper" style="display: flex; gap: 10px;">
+                <select id="upazila" onchange="updateUnions()" style="flex: 1;">
+                    <option value="">উপজেলা সিলেক্ট করুন</option>
+                    <option value="নাগেশ্বরী">নাগেশ্বরী</option>
+                </select>
+
+                <select id="union" onchange="checkSpecialWard()" style="flex: 1;">
+                    <option value="">ইউনিয়ন সিলেক্ট করুন</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+            <div class="field-group" style="flex: 1; margin-bottom: 0;">
+                <label class="Elaka">ওয়ার্ড নং</label>
+                <select id="ward" onchange="checkSpecialWard()" style="width: 100%;">
+                    <option value="1">ওয়ার্ড ১</option>
+                    <option value="2">ওয়ার্ড ২</option>
+                    <option value="3">ওয়ার্ড ৩</option>
+                    <option value="4">ওয়ার্ড ৪</option>
+                    <option value="5">ওয়ার্ড ৫</option>
+                    <option value="6">ওয়ার্ড ৬</option>
+                    <option value="7">ওয়ার্ড ৭</option>
+                    <option value="8">ওয়ার্ড ৮</option>
+                    <option value="9">ওয়ার্ড ৯</option>
+                </select>
+            </div>
+
+            <div class="field-group" style="flex: 1; margin-bottom: 0;">
+                <label class="Elaka">লিঙ্গ নির্বাচন</label>
+                <select id="gender" style="width: 100%;">
+                    <option value="সব">সব (নারী ও পুরুষ)</option>
+                    <option value="পুরুষ">পুরুষ</option>
+                    <option value="নারী">নারী</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="subAreaBox" class="hidden" class="field-group">
+            <label>বিশেষ মহল্লা</label>
+            <select id="subArea">
+                <option value="সাধারণ">কুটির চর</option>
+                <option value="মালিয়ানী">মালিয়ানী</option>
+            </select>
+        </div>
+
+        <div id="scanner-wrapper" class="hidden" style="margin-top: 20px; text-align: center;">
+            <div style="padding: 20px; border: 2px dashed #004529; border-radius: 15px; background: #f9f9f9;">
+                <i class="fas fa-barcode" style="font-size: 40px; color: #000;"></i>
+                <p style="margin: 10px 0; font-weight: bold;">এনআইডি কার্ডের পিছনের বারকোডটি স্ক্যান করুন</p>
+                
+<button onclick="document.getElementById('qr-input-file').click()" class="-btn" style="background: #004529; color: white; padding: 12px 10px; border-radius: 12px; font-size: 18px; height: auto; width: 55%;margin: -5px auto;font-family: slider; font-weight: normal;border: solid 1px #0CFF17;">
+<i class="fas fa-camera"></i>
+ছবি তুলুন
+</button>
+                
+                <input type="file" id="qr-input-file" accept="image/*" capture="environment" style="display:none;">
+                
+                <div id="loading-spinner" class="hidden" style="margin-top: 15px;">
+                    <div class="loader">প্রসেসিং হচ্ছে...</div>
+                </div>
+            </div>
+            <div id="reader" style="display:none;"></div>
+        </div>
+
+        <div class="field-group">
+            <label id="input-label" class="Elaka">সার্চ তথ্য দিন</label>
+            <div id="dynamic-input-area"></div>
+        </div>
+                        
+        <button id="main-search-btn" class="-btn" onclick="searchVoter()" style=" font-family: slider; font-weight: normal; margin: 0px auto; border: solid 0.5px #0CFF17;">
+            <i class="fas fa-search"></i> সার্চ করুন</button>
+    </div>
+</div>
+
+<div id="resultArea"></div>
+    </div>
+<div id="install-slider" class="install-slider">
+    <div class="slider-content">
+        <div class="icon-box">
+            <i class="fas fa-download"></i>
+        </div>
+        
+        <div class="text-info">
+            <strong>৩নং বামনডাঙ্গা ইউনিয়ন</strong>
+            <span>অ্যাপটি হোম স্ক্রিনে ইন্সটল করুন</span>
+        </div>
+
+        <button id="install-btn">ইন্সটল</button>
+        
+        <button id="close-slider" aria-label="Close">&times;</button>
+    </div>
+</div>
+
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+    <audio id="beep-sound" src="https://www.soundjay.com/buttons/beep-01a.mp3" preload="auto"></audio>
+
+</body>
+</html>
